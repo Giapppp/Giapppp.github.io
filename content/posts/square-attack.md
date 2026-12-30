@@ -23,25 +23,25 @@ Xét trường hợp $\varLambda$-set của chúng ta chỉ có 1 active index, 
 
 - **AddRoundKey**
 
-![image](/images/square-attack/square-attack_1.png)
+![](/images/square-attack/square-attack_1.png)
 
 Sau khi tất cả các phần tử trong $\varLambda$-set thực hiện bước này, ta vẫn sẽ thu được $\varLambda$-set với active index bằng 0
 
 - **SubBytes**
 
-![image](/images/square-attack/square-attack_2.png)
+![](/images/square-attack/square-attack_2.png)
 
 Do với mỗi giá trị `i` thì `SBOX[i]` sẽ có một giá trị duy nhất nên khi thực hiện bước này, các non-active index vẫn sẽ là các non-active index, còn các active index vẫn không thay đổi, chính vì vậy, ta vẫn sẽ thu được $\varLambda$-set
 
 - **ShiftRow**
 
-![image](/images/square-attack/square-attack_3.png)
+![](/images/square-attack/square-attack_3.png)
 
 Với bước này, các byte chỉ đổi chỗ cho nhau, vì thế ta vẫn sẽ thu được $\varLambda$-set (có thể với index không như trước do bị đổi chỗ, nhưng về bản chất vẫn là $\varLambda$-set)
 
 - **MixColumns**
 
-![image](/images/square-attack/square-attack_4.png)
+![](/images/square-attack/square-attack_4.png)
 
 Với bước này, ta cần nhắc lại cách mà hàm MixColumns hoạt động: Ta có thể tính được column sau khi biến đổi bằng công thức 
 
@@ -55,7 +55,7 @@ Nếu ta cho $b_0$ chạy từ 0 đến 255, do các giá trị $b_1, b_2, b_3$ 
 
 Vậy qua 1 round, từ 1 active index, ta sẽ thu được $\varLambda$-set có 4 active index. Bây giờ, ta sẽ cho $\varLambda$-set chạy qua 3 round.
 
-![image](/images/square-attack/square-attack_5.png)
+![](/images/square-attack/square-attack_5.png)
 
 Khi xong round thứ 3, ta không còn thu được $\varLambda$-set nữa. Nhưng ta có thể suy ra một tính chất như sau: Ta xor toàn bộ byte đầu của các phần tử sau khi trải qua bước __AddRoundKey__, ta sẽ có 
 
@@ -68,7 +68,7 @@ Lưu ý rằng không chỉ byte đầu, mà toàn bộ các byte còn lại cũ
 
 Ta hãy xem qua các bước của AES 4 round:
 
-![image](/images/square-attack/square-attack_6.png)
+![](/images/square-attack/square-attack_6.png)
 
 Với tính chất thu được ở trên, ta có thể tìm được 1 byte ở vị trí `i` của roundKey thứ 4 bằng chiến thuật sau:
 
@@ -336,7 +336,7 @@ $$\begin{bmatrix}out_{0}\\out_{1}\\out_{2}\\out_{3}\end{bmatrix} =\begin{bmatrix
 Ta có thể hình dung Cipher của bài theo hình vẽ:
 (Xin lỗi vì hình vẽ hơi xấu :(( )
 
-![Screenshot 2024-04-20 000157](/images/square-attack/square-attack_7.png)
+![](/images/square-attack/square-attack_7.png)
 
 Để ý rằng Cipher của chúng ta làm việc trên mod 255, nên với mỗi $\varLambda$-set có active index `idx`, ta sẽ xây dựng được tính chất sau với `idx = 0`
 
@@ -406,7 +406,7 @@ print(cipher.decrypt(getEncryptedFlag()))
 
 ### AES 5 Round
 
-![image](/images/square-attack/square-attack_8.png)
+![](/images/square-attack/square-attack_8.png)
 
 Về bản chất, ta vẫn có thể thực hiện được Square Attack với 5 round bằng việc đoán 4 bytes ở `roundKey` cuối và 4 bytes ở `roundKey` thứ 4, tuy nhiên, việc đoán 8 bytes để tìm được 1 bytes ở `roundKey` thứ 5 tốn quá nhiều thời gian. Vì thế, ta có thể sử dụng ý tưởng sau: Do **MixColumns** là hàm tuyến tính dựa trên các cột của input, nên ta có thể viết lại `ciphertext` khi vừa hoàn thành round 4 như sau
 
@@ -414,7 +414,7 @@ $$\begin{aligned} Ciphertext &= MixColumns(s) \oplus RoundKey[4] \\ &= MixColumn
 
 Do đó, ta chỉ cần đoán 4 bytes ở `roundKey` cuối, cùng với 1 bytes ở `roundKey` thứ 4 để tìm được 1 byte ở `roundKey` thứ 5, tổng cộng là 5 bytes. Việc này giúp giảm đáng kể khối lượng công việc cần làm để recover key, nhưng vẫn tốn khá nhiều thời gian.
 
-![image](/images/square-attack/square-attack_9.png)
+![](/images/square-attack/square-attack_9.png)
 
 
 Trong CTF, thỉnh thoảng sẽ có một số bài yêu cầu break 5 round AES (hoặc 1 cái block cipher nào đó), tuy nhiên sẽ có một số thay đổi ở cách cài đặt, hoặc sẽ cho ta một số hint nào đó về Key để xử lí.

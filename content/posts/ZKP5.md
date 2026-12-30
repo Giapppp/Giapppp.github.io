@@ -114,7 +114,7 @@ Remember two properties of KZG ? They are:
 
 We can see proof of soundness in the lecture:
 
-![Image alt](/images/zkp5/zkp5_1.png)
+![](/images/zkp5/zkp5_1.png)
 
 #### Knowledge of Exponent (KoE)
 
@@ -214,7 +214,7 @@ __$verify(gp, comm_f, u, v, \pi)$__:
 Note that we do $eval$ and $verify$ recursively around $\log d$ times.
 The idea of Bulletproofs is to recursively divide a polynomial in two polynomials, and commit to those smaller polynomials.
 
-![Image alt](/images/zkp5/zkp5_2.png)
+![](/images/zkp5/zkp5_2.png)
 
 #### Properties of Bulletproofs
 
@@ -248,4 +248,4 @@ The idea of Bulletproofs is to recursively divide a polynomial in two polynomial
 
 ### Summary
 
-![Image alt](/images/zkp5/zkp5_3.png)
+![](/images/zkp5/zkp5_3.png)

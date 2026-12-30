@@ -1,0 +1,24 @@
+{{- /*
+  ![caption](/images/pic.png)   shows the image with the caption below it.
+  ![caption](/images/clip.mp4)  shows a video player with the caption below it
+                                (.mp4, .webm, .m4v, .mov, .ogv).
+
+  No caption is shown when the text is empty or just an editor placeholder
+  ("image", "Image alt", "Screenshot 2024-04-20 000157").
+
+  <span> is used instead of <figure> because Markdown puts images inside <p>,
+  where <figure> is not valid HTML.
+*/ -}}
+{{- $placeholder := `(?i)^\s*(image|image alt|alt|alt text|screenshot [\d\s_-]+)\s*$` -}}
+{{- $showCaption := and .PlainText (not (findRE $placeholder .PlainText)) -}}
+{{- $isVideo := findRE `(?i)\.(mp4|webm|m4v|mov|ogv)([?#].*)?$` .Destination -}}
+{{- if $showCaption }}<span class="figure" role="figure">{{ end -}}
+{{- if $isVideo -}}
+{{- /* #t=0.001 makes iPhones show the first frame instead of a blank box */ -}}
+{{- $src := .Destination -}}
+{{- if not (findRE `#` $src) }}{{ $src = printf "%s#t=0.001" $src }}{{ end -}}
+<video src="{{ $src | safeURL }}" controls playsinline preload="metadata"{{ with .PlainText }} aria-label="{{ . | htmlUnescape }}"{{ end }}{{ with .Title }} title="{{ . | htmlUnescape }}"{{ end }}></video>
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText | htmlUnescape }}"{{ with .Title }} title="{{ . | htmlUnescape }}"{{ end }}>
+{{- end -}}
+{{- if $showCaption }}<span class="figcaption">{{ .Text | safeHTML }}</span></span>{{ end -}}

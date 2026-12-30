@@ -349,7 +349,7 @@ Như bài trước, ta cần phải vượt qua 3 điều kiện để qua bài.
 
 - Với `gateOne`, tương tự như bài trước, ta chỉ cần gọi contract server từ một contract trung gian là được
 - Với `gateTwo`, ta muốn giá trị `extcodesize(caller()) = 0`. Đây là cách để kiểm tra address gọi đến có phải là contract address hay không, nếu là contract address thì sẽ trả về giá trị lớn hơn 0. Tuy nhiên, nếu đọc kĩ [yellow-paper](https://ethereum.github.io/yellowpaper/paper.pdf) ta sẽ thấy chú ý nhỏ:
-    ![image](/images/blockchain-thingies/blockchain-thingies_1.png)
+    ![](/images/blockchain-thingies/blockchain-thingies_1.png)
     Như vậy, nếu như ta gọi hàm `enter()` trong constructor của contract, `extcodesize` sẽ bằng 0
 - Với `gateThree`, đây là phép xor cơ bản: `A xor B = C` thì `B = A xor C`
 
@@ -836,7 +836,7 @@ Hàm này cho phép ta chuyển một lượng `amount` token `from` qua token `
 
 Ta sẽ rút tiền như bảng sau:
 
-![image](/images/blockchain-thingies/blockchain-thingies_2.png)
+![](/images/blockchain-thingies/blockchain-thingies_2.png)
 
 Lưu ý rằng ta phải cho phép instance address sử dụng token thì mới có thể gọi hàm `swap()` được. Ta sẽ gọi hàm `approve()` với giá trị `value` vừa đủ.
 
@@ -1619,7 +1619,7 @@ contract LuckyWheel {
 
 Với bài này, ta cần làm cho biến `closed` trả về true là được. Để làm như vậy thì chỉ cần gọi hàm `wannaLuck` với `seed = 1` cho đến khi `random % 100 == 0`. 
 
-![image](/images/blockchain-thingies/blockchain-thingies_3.png)
+![](/images/blockchain-thingies/blockchain-thingies_3.png)
 
 ### Basic Vault
 

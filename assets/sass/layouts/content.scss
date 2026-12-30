@@ -199,6 +199,45 @@ button.copy-button {
   max-width: 100%;
 }
 
+.content video {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 100%;
+  max-height: 80vh;
+}
+
+// Image or video with a caption, see layouts/_default/_markup/render-image.html
+// Framed like a photo card so the caption belongs to the picture, not the text
+.content .figure {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.5rem auto;
+  padding: 0.5rem;
+  background-color: var(--bg_s);
+  border: 1px solid var(--bg2);
+  border-radius: $radius;
+
+  img,
+  video {
+    border-radius: $radius;
+    margin-bottom: 0;
+  }
+}
+
+.content .figcaption {
+  display: block;
+  margin: 0;
+  padding: 0.5rem 0.5rem 0.1rem;
+  color: var(--fg2);
+  font-size: 0.9em;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+
 .content p {
   text-align: justify;
 }

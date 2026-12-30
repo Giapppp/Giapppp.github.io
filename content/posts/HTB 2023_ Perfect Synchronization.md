@@ -58,11 +58,11 @@ Các bạn có thể suy ra một vài điều khi đọc file trên như sau:
 ## 2. ECB (Electronic Codebook)
 Đây là chế độ mã hóa đơn giản nhất trong AES. Trong chế độ này, message sẽ được chia thành các khối bit có **độ dài bằng nhau**. Với mỗi khối dữ liệu, ta sẽ mã hóa **từng khối** với khóa cho trước để có được khối mã hóa tương ứng. 
 
-![ECB](/images/perfect-synchronization/perfect-synchronization_1.png)
+![](/images/perfect-synchronization/perfect-synchronization_1.png)
 
 Vậy sử dụng ECB nguy hiểm đến mức nào ? Việc mã hóa từng khối theo một cách tuần tự có thể khiến cho dữ liệu bị **lộ cấu trúc**, để có thể hình dung rõ hơn về việc bị lộ cấu trúc, các bạn có thể xem qua bức ảnh này:
 
-![Penguin](/images/perfect-synchronization/perfect-synchronization_2.png)
+![](/images/perfect-synchronization/perfect-synchronization_2.png)
 
  Có thể thấy với việc sử dụng ECB, cấu trúc dữ liệu có thể bị lộ ra. Nếu như attacker biết một vài thông tin về dữ liệu, khả năng cao họ sẽ có thể khôi phục lại dữ liệu đó, đây chính là điều mà chúng ta dùng để giải quyết challenge này
  ## 3. Khai thác thông tin
@@ -113,7 +113,7 @@ Và chúng ta sẽ có **MESSAGE** !!!! :
 Hoặc không...
 
 Các kí tự trong MESSAGE mà ta nhận được đều đã bị xáo trộn vị trí lại với nhau, do chúng ta chưa thể tìm ra kí tự trong `alphabet` tương ứng với mỗi byte khác nhau. Để khắc phục lỗi này, ta có thể sử dụng [**quipqiup**](https://quipqiup.com/) (nếu như bạn đọc kĩ description của challenge, bạn sẽ thấy cái tên này), một trang web giúp chúng ta tìm lại thứ tự đúng của các kí tự, từ đó in ra một nội dung có ý nghĩa:
-![quipqiup](/images/perfect-synchronization/perfect-synchronization_4.png)
+![](/images/perfect-synchronization/perfect-synchronization_4.png)
 
 
 Khi đưa MESSAGE của chúng ta vào trong quipqiup, ta sẽ nhận lại được đoạn MESSAGE khác:

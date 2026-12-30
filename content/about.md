@@ -5,7 +5,7 @@ layout: "single"
 
 # About me
 
-Hi, I'm Giap from Vietnam and I'm 22 year old.
+Hi, I'm Giap from Vietnam and I'm 23 year old.
 
 ## Education
 
@@ -18,4 +18,5 @@ Hi, I'm Giap from Vietnam and I'm 22 year old.
 
 ## Experience
 
+- [zkSecurity](https://zksecurity.xyz/) Security Engineer (06.2026 ~ now)
 - [Verichains](https://verichains.io/) Security Intern (04.2024 ~ 06.2026)
